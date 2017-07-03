@@ -4,36 +4,233 @@
 - 最近登場している新しいプログラミング言語にも、C++ と構造が似ていたり、文法が共通していたりするものが多い (C# など)
 
 ### 近年 C++ が使われている分野
-#### 大規模ソフトウェア
+#### 🖥 大規模ソフトウェア
 Windows や Android などの OS, Google Chrome などの Web ブラウザ, Photoshop などのメディア処理アプリケーション
 
-#### エンタテインメント
+#### 🎮 エンタテインメント
 多くのコンシューマゲーム、 Unity などのゲームエンジン、メディアアート
 
-#### 科学・産業
+#### 🔬 科学・産業
 データベース (MySQL), 機械学習 (TensorFlow)、シミュレーションソフトウェア、ビットコイン
 
 # 1.2 Siv3D / OpenSiv3D とは
 音や画像を使ったプログラムや，マイク，Web カメラ，Kinect などさまざまなデバイスを使ったアプリケーションを，シンプルな C++ コードで開発できるフレームワーク。
 
+Siv3D は 2008 年から開発されている Windows 専用のフレームワーク、OpenSiv3D は 2016 年から開発されているクロスプラットフォームな次世代 Siv3D である。OpenSiv3D はまだ Siv3D の 15% ほどの機能しか移植されていないが、便利な新機能も多く、学習しやすい。
+
+#### 哲学
+- コンピュータが実現するあらゆることを Siv3D のプログラムだけで表現できる
+- なるべく短いコードで、やりたいことを実現できる
+
 #### 類似するもの
 Processing, openFrameworks, Cinder, libGDX
 
-# 1.3 OpenSiv3D のインストール
+# 1.3 OpenSiv3D のインストールとプロジェクトの作成
+#### Windows
+https://github.com/Siv3D/OpenSiv3D/wiki/OpenSiv3D-SDK-for-Windows-Desktop
 
-# 1.4 プロジェクトの作成
+#### macOS
+https://github.com/Siv3D/OpenSiv3D/wiki/OpenSiv3D-SDK-for-macOS
 
-# 1.5 コードの実行
+# 1.4 コードの実行
+#### Windows
+ビルド後、デバッグ → デバッグなしで開始
 
-# 1.6 サンプルコード
+#### macOS
+▶ ボタンを押す
 
-# 1.7 基本構造
+# 1.5 サンプルコード
 
-# 1.8 絵文字描画
+### ブロックくずし
+<img src="https://github.com/Siv3D/File/blob/master/doc/exmaple/breakout.gif?raw=true" width="640" height="480">  
 
-# 1.9 図形描画
+```cpp
+# include <Siv3D.hpp>
 
-# 1.10 テキスト描画
+void Main()
+{
+    const Size blockSize(40, 20);
+    Circle ball(320, 400, 8);
+    const double speed = 8.0;
+    Vec2 ballSpeed(0, -speed);
+    Array<Rect> blocks = Iota2D(Window::Width() / blockSize.x, 5).asArray()
+        .map([=](Point p) { return Rect(p * blockSize, blockSize).moveBy(0, 60); });
+
+    while (System::Update())
+    {
+        const Rect bar(Arg::center(Cursor::Pos().x, 420), 60, 10);
+        ball.moveBy(ballSpeed * (System::DeltaTime() / 0.01667));
+
+        for (auto it = blocks.begin(); it != blocks.end(); ++it)
+        {
+            if (it->intersects(ball))
+            {
+                (it->bottom().intersects(ball) || it->top().intersects(ball) ? ballSpeed.y : ballSpeed.x) *= -1;
+                blocks.erase(it);
+                break;
+            }
+        }
+
+        if (ball.y < 0 && ballSpeed.y < 0)
+        {
+            ballSpeed.y *= -1;
+        }
+
+        if ((ball.x < 0 && ballSpeed.x < 0) || (Window::Width() < ball.x && ballSpeed.x > 0))
+        {
+            ballSpeed.x *= -1;
+        }
+
+        if (ballSpeed.y > 0 && bar.intersects(ball))
+        {
+            ballSpeed = Vec2((ball.x - bar.center().x) / 8, -ballSpeed.y).setLength(speed);
+        }
+
+        blocks.each([](const Rect& b) { b.stretched(-1).draw(HSV(b.y - 40)); });
+        ball.draw();
+        bar.draw();
+    }
+}
+```
+
+### ドット絵ペイント
+<img src="https://github.com/Siv3D/File/blob/master/doc/exmaple/dot-artist-mono.png?raw=true" width="640" height="480">
+
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+    const int32 dotSize = 40;
+
+    Grid<int32> dots(Window::Size() / dotSize);
+
+    Graphics::SetBackground(Palette::White);
+
+    while (System::Update())
+    {
+        for (auto p : step(dots.size()))
+        {
+            const Rect rect(p * dotSize, dotSize);
+
+            if (rect.leftClicked())
+            {
+                ++dots[p] %= 4;
+            }
+
+            rect.stretched(-1).draw(ColorF(0.95 - dots[p] * 0.3));
+        }
+    }
+}
+```
+
+### 画像ビューア
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+    // create a new empty texture
+    Texture texture;
+
+    while (System::Update())
+    {
+        // if some files have dropped
+        if (DragDrop::HasNewFilePaths())
+        {
+            // retrieve file paths
+            const auto items = DragDrop::GetDroppedFilePaths();
+
+            // load the first file as a Texture
+            const Texture tmp(items[0].path);
+
+            // if succeeded
+            if (tmp)
+            {
+                // set the new texture
+                texture = tmp;
+
+                // resize the window to be the same size as the texture
+                Window::Resize(texture.size());
+            }
+        }
+
+        // if the texture has content
+        if (texture)
+        {
+            // draw
+            texture.draw();
+        }
+    }
+}
+```
+
+# 1.6 基本構造
+### 最小のコード
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+
+}
+```
+
+### メインループ
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+    while (System::Update())
+    {
+
+    }
+}
+```
+
+### 簡易表示
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+    Print << L"Hello, Siv3D!";
+
+    Print << L"1 + 1 = " << (1 + 1);
+
+    Print << Vec2(12.3, 45.6);
+
+    Print << Rect(100, 200, 500, 300);
+
+    Print << DateTime::Now();
+
+    Print << Range(1, 10);
+
+    while (System::Update())
+    {
+
+    }
+}
+```
+
+###
+
+###
+
+###
+
+###
+
+###
+
+###
+
+# 1.7 絵文字の描画
+
+# 1.8 図形の描画
+
+# 1.9 テキストの描画
 
 # 次週予告 / 宿題（必須ではない）
 
