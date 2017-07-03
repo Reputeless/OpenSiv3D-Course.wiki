@@ -25,7 +25,7 @@ Siv3D は 2008 年から開発されている Windows 専用のフレームワ�
 #### 類似するもの
 Processing, openFrameworks, Cinder, libGDX
 
-# 1.3 OpenSiv3D のインストールとプロジェクトの作成
+# 1.3 インストールとプロジェクトの作成
 #### Windows
 https://github.com/Siv3D/OpenSiv3D/wiki/OpenSiv3D-SDK-for-Windows-Desktop
 
