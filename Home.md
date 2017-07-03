@@ -1,1 +1,1 @@
-Welcome to the CppCourse2017A wiki!
+Welcome to the OpenSiv3D Course!
