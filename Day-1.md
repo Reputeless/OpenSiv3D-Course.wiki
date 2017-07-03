@@ -214,17 +214,63 @@ void Main()
 }
 ```
 
-###
+### X 座標と Y 座標
+<img src="https://github.com/Siv3D/File/blob/master/doc/tutorial/window-coord.png?raw=true" width="676" height="529">
 
-###
+```cpp
+# include <Siv3D.hpp>
 
-###
+void Main()
+{
+    while (System::Update())
+    {
+        ClearPrint();
 
-###
+        Print << Cursor::Pos();
+    }
+}
+```
 
-###
+### マウスで円を動かす
+```cpp
+# include <Siv3D.hpp>
 
-###
+void Main()
+{
+    while (System::Update())
+    {
+        Circle(Cursor::Pos(), 40).draw();
+    }
+}
+```
+
+### 高度なプログラム
+<img src="https://github.com/Siv3D/File/blob/master/doc/tutorial/colors.gif?raw=true" width="640" height="480">
+
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+    Graphics::SetBackground(Palette::White);
+
+    double t = 0.0;
+
+    while (System::Update())
+    {
+        t += System::DeltaTime();
+
+        for (int32 i = 0; i < 36; ++i)
+        {
+            const double angle = i * 10_deg + t * 30_deg;
+
+            const Vec2 pos = Circular(200, angle) + Window::Center();
+
+            RectF(25).setCenter(pos).rotated(angle).draw(HSV(i * 10));
+        }
+    }
+}
+```
 
 # 1.7 絵文字の描画
 
