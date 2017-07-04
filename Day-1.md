@@ -16,6 +16,9 @@ Windows や Android などの OS, Google Chrome などの Web ブラウザ, Phot
 # 1.2 Siv3D / OpenSiv3D とは
 音や画像を使ったプログラムや，マイク，Web カメラ，Kinect などさまざまなデバイスを使ったアプリケーションを，シンプルな C++ コードで開発できるフレームワーク。
 
+<img src="https://github.com/Siv3D/Siv3D-kun/blob/master/1/hello.png?raw=true"><br>
+マスコットキャラクター: Siv3D くん
+
 Siv3D は 2008 年から開発されている Windows 専用のフレームワーク、OpenSiv3D は 2016 年から開発されているクロスプラットフォームな次世代 Siv3D である。OpenSiv3D はまだ Siv3D の 15% ほどの機能しか移植されていないが、便利な新機能も多く、学習しやすい。
 
 #### 哲学
@@ -455,15 +458,15 @@ void Main()
 
 void Main()
 {
-	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
 
-	while (System::Update())
-	{
-		if (MouseL.pressed())
-		{
-			emojiCat.drawAt(320, 240);
-		}
-	}
+    while (System::Update())
+    {
+        if (MouseL.pressed())
+        {
+            emojiCat.drawAt(320, 240);
+        }
+    }
 }
 ```
 
@@ -474,19 +477,19 @@ void Main()
 
 void Main()
 {
-	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
 
-	while (System::Update())
-	{
-		if (MouseL.pressed())
-		{
-			emojiCat.drawAt(320, 240);
-		}
-		else
-		{
-			emojiCat.drawAt(340, 240);
-		}
-	}
+    while (System::Update())
+    {
+        if (MouseL.pressed())
+        {
+            emojiCat.drawAt(320, 240);
+        }
+        else
+        {
+            emojiCat.drawAt(340, 240);
+        }
+    }
 }
 ```
 
