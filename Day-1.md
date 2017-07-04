@@ -221,7 +221,7 @@ void Main()
 ```
 
 ### X 座標と Y 座標
-<img src="https://github.com/Siv3D/File/blob/master/doc/tutorial/window-coord.png?raw=true" width="676" height="529">
+<img src="https://github.com/Siv3D/File/blob/master/doc/tutorial/window-coord.png?raw=true" width="676" height="529"><br>
 ウィンドウ内の黒い部分が画面（クライアント領域）。  
 Siv3D ではクライアント領域に図形や画像を表示できる。  
 クライアント領域上の位置を表す座標系は、右方向が +X , 下方向が +Y.  
