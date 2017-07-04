@@ -392,30 +392,102 @@ void Main()
 ```
 
 # 1.8 マウスカーソルとクリック
+
+### マウスカーソルの位置
 マウスカーソルの位置は `Point` 型の値である。  
 `Point` 型の値は X 座標の要素 `.x` と、Y 座標の要素 `.y` を持つ。  
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+        Point pos = Cursor::Pos();
+
+        emojiCat.drawAt(pos.x, 240);
+    }
+}
 ```
 
+### Point 型
 `Point` 型は `x, y`  の代わりに使える。
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+        Point pos = Cursor::Pos();
+
+        emojiCat.drawAt(pos);
+    }
+}
 ```
 
+### Point 型の計算
 `Point` は足し引きできる。
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+        Point pos = Cursor::Pos();
+
+        emojiCat.drawAt(pos + Point(100, 50));
+    }
+}
 ```
 
+### if
 マウスの左ボタンが押されているときに実行するプログラムは `if (MouseL.pressed())` に続く `{ }` の中に記述する。
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+	while (System::Update())
+	{
+		if (MouseL.pressed())
+		{
+			emojiCat.drawAt(320, 240);
+		}
+	}
+}
 ```
 
+### else
 `if (MouseL.pressed()){ }` に続く `else { }` には、条件を満たさないときに実行するプログラムを記述する。
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+	while (System::Update())
+	{
+		if (MouseL.pressed())
+		{
+			emojiCat.drawAt(320, 240);
+		}
+		else
+		{
+			emojiCat.drawAt(340, 240);
+		}
+	}
+}
 ```
 
 # 宿題
@@ -425,6 +497,7 @@ void Main()
 
 # 次週予告
 次週扱う内容
+- 変数
 - 円や長方形、曲線などを描く
 - 画像を描く
 - キーボード入力
