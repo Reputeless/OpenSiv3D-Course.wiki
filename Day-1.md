@@ -167,6 +167,7 @@ void Main()
 
 # 1.6 基本構造
 ### 最小のコード
+何もウィンドウが表示されない最小のプログラム。  
 ```cpp
 # include <Siv3D.hpp>
 
@@ -177,6 +178,7 @@ void Main()
 ```
 
 ### メインループ
+`while (System::Update())` は Esc キーが押されるかウィンドウが閉じられるまで、メインループを継続する。メインループは使用しているモニタと同じ頻度で更新され、通常は 60 FPS (frames per second) である。FPS は `Graphics::SetTargetFrameRateHz()` で変更できる。
 ```cpp
 # include <Siv3D.hpp>
 
@@ -190,6 +192,7 @@ void Main()
 ```
 
 ### 簡易表示
+`Print` に `<<` を使ってデータを送ると、それが画面に表示される。
 ```cpp
 # include <Siv3D.hpp>
 
@@ -216,7 +219,12 @@ void Main()
 
 ### X 座標と Y 座標
 <img src="https://github.com/Siv3D/File/blob/master/doc/tutorial/window-coord.png?raw=true" width="676" height="529">
-
+ウィンドウ内の黒い部分が画面（クライアント領域）。  
+Siv3D ではクライアント領域に図形や画像を表示できる。  
+クライアント領域上の位置を表す座標系は、右方向が +X , 下方向が +Y.  
+特に指定しない限り、クライアント領域の大きさは 幅 640 ピクセル, 高さ 480 ピクセル。  
+したがって、一番左上の座標は (0,0)、右下の座標は (639,479) になる。  
+`Cursor::Pos()` を使うとマウスカーソルの座標を取得できる。
 ```cpp
 # include <Siv3D.hpp>
 
@@ -273,6 +281,7 @@ void Main()
 ```
 
 # 1.7 絵文字の描画
+Siv3D で画像を表示するには「テクスチャ」を作成し、`draw()` する。  
 `const Texture emoji(Emoji(L"🐈"), TextureDesc::Mipped);` で絵文字画像の「テクスチャ」を用意する。  
 `const Texture` は変更しないテクスチャ型、`emoji` は変数名（自由）、`(Emoji(L"🐈"), TextureDesc::Mipped)` は🐈の絵文字で、高品質に画像を縮小できるミップマップ処理を施した画像データを作成することを示す。  
 OpenSiv3D で使える絵文字一覧: https://github.com/Siv3D/OpenSiv3D/wiki/Emoji-list  
@@ -292,6 +301,7 @@ void Main()
 }
 ```
 
+### テクスチャを描く位置
 テクスチャは draw することで画面に表示できる。  
 `emoji.drawAt(x, y)` で x, y の位置に絵文字を描く。  
 ```cpp
@@ -312,6 +322,7 @@ void Main()
 }
 ```
 
+### 画面の背景色
 画面の背景色は `Graphics::SetBackground(色)` で指定する。  
 色は `Palette::色名` または `ColorF(0.0, 0.6, 0.8)` のように RGB 値で作成する。
 
@@ -335,6 +346,7 @@ void Main()
 }
 ```
 
+### テクスチャの拡大縮小
 `emoji.resize(size).drawAt(x, y)` で絵文字をサイズ変更して描く。  
 絵文字のデフォルトのサイズは 136.
 ```cpp
@@ -357,6 +369,7 @@ void Main()
 }
 ```
 
+### テクスチャの回転
 `emoji.rotate(45_deg).drawAt(x, y)` で絵文字を時計回りに 45° 回転して描く。  
 ```cpp
 # include <Siv3D.hpp>
