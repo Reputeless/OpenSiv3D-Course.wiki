@@ -273,26 +273,109 @@ void Main()
 ```
 
 # 1.7 絵文字の描画
-`const Texture emoji(Emoji(L"🐈"), TextureDesc::Mipped);` で絵文字画像の「テクスチャ」を用意する。
+`const Texture emoji(Emoji(L"🐈"), TextureDesc::Mipped);` で絵文字画像の「テクスチャ」を用意する。  
+`const Texture` は変更しないテクスチャ型、`emoji` は変数名（自由）、`(Emoji(L"🐈"), TextureDesc::Mipped)` は🐈の絵文字で、高品質に画像を縮小できるミップマップ処理を施した画像データを作成することを示す。  
 OpenSiv3D で使える絵文字一覧: https://github.com/Siv3D/OpenSiv3D/wiki/Emoji-list  
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+
+    }
+}
 ```
 
 テクスチャは draw することで画面に表示できる。  
 `emoji.drawAt(x, y)` で x, y の位置に絵文字を描く。  
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+        emojiCat.drawAt(200, 100);
+
+        emojiDog.drawAt(400, 400);
+    }
+}
+```
+
+画面の背景色は `Graphics::SetBackground(色)` で指定する。  
+色は `Palette::色名` または `ColorF(0.0, 0.6, 0.8)` のように RGB 値で作成する。
+
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+    Graphics::SetBackground(ColorF(0.0, 0.6, 0.8));
+
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+        emojiCat.drawAt(200, 100);
+
+        emojiDog.drawAt(400, 400);
+    }
+}
 ```
 
 `emoji.resize(size).drawAt(x, y)` で絵文字をサイズ変更して描く。  
+絵文字のデフォルトのサイズは 136.
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    Graphics::SetBackground(ColorF(0.0, 0.6, 0.8));
+
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+        emojiCat.resize(50).drawAt(200, 100);
+
+        emojiDog.resize(200).drawAt(400, 400);
+    }
+}
 ```
 
-`emoji.rotate(45_deg).drawAt(x, y)` で絵文字を 45° 回転して描く。  
+`emoji.rotate(45_deg).drawAt(x, y)` で絵文字を時計回りに 45° 回転して描く。  
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    Graphics::SetBackground(ColorF(0.0, 0.6, 0.8));
+
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+    const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
+
+    while (System::Update())
+    {
+        emojiCat.rotate(45_deg).drawAt(200, 100);
+
+        emojiDog.rotate(-160_deg).drawAt(400, 400);
+    }
+}
 ```
 
 # 1.8 マウスカーソルとクリック
