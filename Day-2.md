@@ -4,28 +4,84 @@
 `Point pos = Cursor::Pos();` というプログラムは `pos` という名前の Point 型の値に、その時点でのカーソルの座標を設定する。
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	int price = 300;
+	
+	Print << price;
+	
+	while (System::Update())
+	{
+
+	}
+}
 ```
 
 ### 四則演算
 `+` は足し算、`-` は引き算、`*` はかけ算、`/` は割り算の記号
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	int price = 300;
+
+	Print << price + 50;
+	
+	Print << price - 100;
+	
+	Print << price * 10;
+	
+	Print << price / 2;
+
+	while (System::Update())
+	{
+
+	}
+}
 ```
 
 ### 余り算
 `%` は割り算の余りを計算する。`13 % 5` は 5 になる
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	Print << 13 % 5;
+
+	Print << 25 % 10;
+	
+	Print << 80 % 100;
+	
+	while (System::Update())
+	{
+
+	}
+}
 ```
 
 ### かっこ
 通常は `*`, `/`, `%` が優先される、順番を変えるには `( )` を使う
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	Print << 2 + 3 * 4;
+	
+	Print << (2 + 3) * 4;
+	
+	while (System::Update())
+	{
+
+	}
+}
 ```
 
 ### 変数の値を変える
@@ -471,7 +527,59 @@ HSV は、**色相（Hue）**, **彩度（Saturation）**, **明度（Value）**
 4. 「くりかえしが終わるたびにすること」を行い、2. に戻る
 ```
 
+例 1
 ```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+	for (int i = 0; i < 5; ++i)
+	{
+		Print << i;
+	}
+	
+	while (System::Update())
+	{
+
+	}
+}
+```
+
+例 2
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+	while (System::Update())
+	{
+		for (int x = 0; x < 5; ++x)
+		{
+			Rect(30 + x * 50, 100, 40, 300).draw(HSV(x * 40, 1.0, 1.0));
+		}
+	}
+}
+```
+
+例 3
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+	for (int y = 0; y < 3; ++y)
+	{
+		for (int x = 0; x < 5; ++x)
+		{
+			Print << Point(x, y);
+		}
+	}
+	
+	while (System::Update())
+	{
+
+	}
+}
 
 ```
 
