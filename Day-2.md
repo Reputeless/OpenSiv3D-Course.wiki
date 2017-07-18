@@ -621,7 +621,23 @@ HSV は、**色相（Hue）**, **彩度（Saturation）**, **明度（Value）**
 明度は「明るさ」を表す。明度が高ければ明るい色に、低ければ暗い色になる。 
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+    while (System::Update())
+    {
+        int hue = Cursor::Pos().x;
+    
+        ClearPrint();
+        
+        Print << hue;
+        
+        Circle(200, 240, 100).draw(HSV(hue, 1.0, 1.0));
+        
+        Circle(400, 240, 100).draw(HSV(hue, 0.5, 1.0));
+    }
+}
 ```
 
 
