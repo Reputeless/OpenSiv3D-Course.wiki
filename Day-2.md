@@ -120,7 +120,19 @@ void Main()
 変数の前に `++` をつけると、値を 1 だけ増やせる。`--` をつけると 1 だけ減らせる。
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	int count = 0;
+	
+	while (System::Update())
+	{
+		++count;
+		
+		Print << count;
+	}
+}
 ```
 
 ### 変数の値を比較する
