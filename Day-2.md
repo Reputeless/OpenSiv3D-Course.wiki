@@ -102,11 +102,34 @@ void Main()
 ### 変数の値を比較する
 `<`, `<=`, `>`, `>=`, `==`, `!=` で値の大小や、値が同じかどうかを調べられる。
 
+```cpp
+
+```
+
 # 2.2 キーボード入力
 `Key■` で特定のキーボードを示し、`.down()` (押した瞬間)、`.pressed()` (押されている), `.up()` (離された瞬間) で状態を取得できる。
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+	const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
+	
+	while (System::Update())
+	{
+		if (KeyC.pressed())
+		{
+			emojiCat.drawAt(200, 240);
+		}
+		
+		if (KeyD.pressed())
+		{
+			emojiDog.drawAt(400, 240);
+		}
+	}
+}
 ```
 
 # 2.3 図形を描く
