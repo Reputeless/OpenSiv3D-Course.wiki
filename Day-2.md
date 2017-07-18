@@ -113,7 +113,7 @@ void Main()
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/triangle.png?raw=true" width="640" height="480">  
 
-三角形の頂点は **時計回り** に指定します。
+三角形の頂点は **時計回り** に指定する。
 
 ```cpp
 # include <Siv3D.hpp>
@@ -128,7 +128,7 @@ void Main()
 }
 ```
 
-`Vec2(x, y)` は `{ x, y }` とも書けます。
+`Vec2(x, y)` は `{ x, y }` とも書ける。
 
 ```cpp
 # include <Siv3D.hpp>
@@ -147,8 +147,8 @@ void Main()
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/quad.png?raw=true" width="640" height="480">  
 
-四角形の頂点は **時計回り** に指定します。  
-180° 以上の凹の角を含む場合は `Polygon` を使ってください。  
+四角形の頂点は **時計回り** に指定する。  
+180° 以上の凹の角を含む場合は `Polygon` を使う。  
 
 ```cpp
 # include <Siv3D.hpp>
@@ -184,7 +184,7 @@ void Main()
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/polygon.png?raw=true" width="640" height="480">  
 
-多角形の頂点は **時計回り** に指定します。  
+多角形の頂点は **時計回り** に指定する。  
 
 ```cpp
 # include <Siv3D.hpp>
@@ -441,9 +441,8 @@ void Main()
 }
 ```
 
-
 # 2.5 HSV カラー
-HSV とは、**色相（Hue）**, **彩度（Saturation）**, **明度（Value）** の 3 つの要素で色を表す方法。  
+HSV は、**色相（Hue）**, **彩度（Saturation）**, **明度（Value）** の 3 つの要素で色を表す方法。  
 
 色相は赤っぽい、青っぽいといった「色あい」を表す。色相を環状に並べたものを色相環といい、赤は 0°, 黄色は 60°といったように、円上の角度で表現される。  
 
@@ -459,16 +458,35 @@ HSV とは、**色相（Hue）**, **彩度（Saturation）**, **明度（Value�
 
 # 2.6 for
 
+- for のくりかえしの回数を決めるには、for に 3 つの設定を書く
+- 3 つの設定は for (最初の設定; 続ける条件; くりかえしが終わるたびにすること)
 
+`for` に 3 つの設定を書くことで、くりかえしの処理の回数を決めることができる。`for (;;)` の `( )` の中に、*最初の設定*; *続ける条件*;  *くりかえしが終わるたびにすること* の順番で式を書く。これらの設定を書くと、`for` の中では次のような流れでくりかえしが行われます。
+```
+1. 「最初の設定」
+↓
+2. 「続ける条件」を確認。条件を満たさなかったらくりかえしは終了
+↓
+3. { } の中身を実行
+↓
+4. 「くりかえしが終わるたびにすること」を行い、2. に戻る
+```
+
+```cpp
+
+```
 
 # 宿題
 for と図形の描画を組み合わせて、パターン模様を作ってみよう。
 
+例
+```cpp
+
+```
 
 # 次回予告
 - テキストファイルを読み込む
 - 音を鳴らす
 - 画像を加工する
 - エフェクトを作る
-
 
