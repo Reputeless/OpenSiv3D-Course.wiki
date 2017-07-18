@@ -8,14 +8,14 @@
 
 void Main()
 {
-	int price = 300;
-	
-	Print << price;
-	
-	while (System::Update())
-	{
+    int price = 300;
+    
+    Print << price;
+    
+    while (System::Update())
+    {
 
-	}
+    }
 }
 ```
 
@@ -27,20 +27,20 @@ void Main()
 
 void Main()
 {
-	int price = 300;
+    int price = 300;
 
-	Print << price + 50;
-	
-	Print << price - 100;
-	
-	Print << price * 10;
-	
-	Print << price / 2;
+    Print << price + 50;
+    
+    Print << price - 100;
+    
+    Print << price * 10;
+    
+    Print << price / 2;
 
-	while (System::Update())
-	{
+    while (System::Update())
+    {
 
-	}
+    }
 }
 ```
 
@@ -52,16 +52,16 @@ void Main()
 
 void Main()
 {
-	Print << 13 % 5;
+    Print << 13 % 5;
 
-	Print << 25 % 10;
-	
-	Print << 80 % 100;
-	
-	while (System::Update())
-	{
+    Print << 25 % 10;
+    
+    Print << 80 % 100;
+    
+    while (System::Update())
+    {
 
-	}
+    }
 }
 ```
 
@@ -73,14 +73,14 @@ void Main()
 
 void Main()
 {
-	Print << 2 + 3 * 4;
-	
-	Print << (2 + 3) * 4;
-	
-	while (System::Update())
-	{
+    Print << 2 + 3 * 4;
+    
+    Print << (2 + 3) * 4;
+    
+    while (System::Update())
+    {
 
-	}
+    }
 }
 ```
 
@@ -93,26 +93,26 @@ void Main()
 
 void Main()
 {
-	int price = 300;
-	
-	Print << price;
-	
-	price = 500;
-	
-	Print << price;
-	
-	price += 50;
-	
-	Print << price;
-	
-	price -= 450;
-	
-	Print << price;
-	
-	while (System::Update())
-	{
+    int price = 300;
+    
+    Print << price;
+    
+    price = 500;
+    
+    Print << price;
+    
+    price += 50;
+    
+    Print << price;
+    
+    price -= 450;
+    
+    Print << price;
+    
+    while (System::Update())
+    {
 
-	}
+    }
 }
 ```
 
@@ -124,14 +124,14 @@ void Main()
 
 void Main()
 {
-	int count = 0;
-	
-	while (System::Update())
-	{
-		++count;
-		
-		Print << count;
-	}
+    int count = 0;
+    
+    while (System::Update())
+    {
+        ++count;
+        
+        Print << count;
+    }
 }
 ```
 
@@ -143,21 +143,21 @@ void Main()
 
 void Main()
 {
-	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
 
-	int count = 0;
-	
-	while (System::Update())
-	{
-		++count;
-		
-		Print << count;
-		
-		if (count % 100 < 50)
-		{
-			emojiCat.drawAt(320, 240);
-		}
-	}
+    int count = 0;
+    
+    while (System::Update())
+    {
+        ++count;
+        
+        Print << count;
+        
+        if (count % 100 < 50)
+        {
+            emojiCat.drawAt(320, 240);
+        }
+    }
 }
 ```
 
@@ -169,21 +169,21 @@ void Main()
 
 void Main()
 {
-	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
-	const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
-	
-	while (System::Update())
-	{
-		if (KeyC.pressed())
-		{
-			emojiCat.drawAt(200, 240);
-		}
-		
-		if (KeyD.pressed())
-		{
-			emojiDog.drawAt(400, 240);
-		}
-	}
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+    const Texture emojiDog(Emoji(L"🐕"), TextureDesc::Mipped);
+    
+    while (System::Update())
+    {
+        if (KeyC.pressed())
+        {
+            emojiCat.drawAt(200, 240);
+        }
+        
+        if (KeyD.pressed())
+        {
+            emojiDog.drawAt(400, 240);
+        }
+    }
 }
 ```
 
@@ -192,34 +192,34 @@ void Main()
 
 void Main()
 {
-	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+    const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
 
-	Point pos = Point(320, 240);
-	
-	while (System::Update())
-	{
-		if (KeyUp.pressed())
-		{
-			pos.y -= 4;
-		}
-		
-		if (KeyDown.pressed())
-		{
-			pos.y += 4;
-		}
-		
-		if (KeyLeft.pressed())
-		{
-			pos.x -= 4;
-		}
-		
-		if (KeyRight.pressed())
-		{
-			pos.x += 4;
-		}
-		
-		emojiCat.drawAt(pos);
-	}
+    Point pos = Point(320, 240);
+    
+    while (System::Update())
+    {
+        if (KeyUp.pressed())
+        {
+            pos.y -= 4;
+        }
+        
+        if (KeyDown.pressed())
+        {
+            pos.y += 4;
+        }
+        
+        if (KeyLeft.pressed())
+        {
+            pos.x -= 4;
+        }
+        
+        if (KeyRight.pressed())
+        {
+            pos.x += 4;
+        }
+        
+        emojiCat.drawAt(pos);
+    }
 }
 ```
 
@@ -234,11 +234,11 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 中心 (300, 200) 半径 150 の円を描く
-		Circle(300, 200, 150).draw();
-	}
+    while (System::Update())
+    {
+        // 中心 (300, 200) 半径 150 の円を描く
+        Circle(300, 200, 150).draw();
+    }
 }
 ```
 
@@ -251,11 +251,11 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 座標 (50, 100) から 幅 400, 高さ 200 の長方形を描く
-		Rect(50, 100, 400, 200).draw();
-	}
+    while (System::Update())
+    {
+        // 座標 (50, 100) から 幅 400, 高さ 200 の長方形を描く
+        Rect(50, 100, 400, 200).draw();
+    }
 }
 ```
 
@@ -268,14 +268,14 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 始点 (50, 400) 終点 (600, 50) の線分を描く
-		Line(50, 400, 600, 50).draw();
+    while (System::Update())
+    {
+        // 始点 (50, 400) 終点 (600, 50) の線分を描く
+        Line(50, 400, 600, 50).draw();
 
-		// 始点 (50, 200) 終点 (600, 250) 太さ 5 の線分を描く
-		Line(50, 200, 600, 250).draw(5);
-	}
+        // 始点 (50, 200) 終点 (600, 250) 太さ 5 の線分を描く
+        Line(50, 200, 600, 250).draw(5);
+    }
 }
 ```
 
@@ -290,11 +290,11 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 3 点 (50, 50), (600, 400), (100, 400) を頂点とする三角形を描く
-		Triangle(Vec2(50, 50), Vec2(600, 400), Vec2(100, 400)).draw();
-	}
+    while (System::Update())
+    {
+        // 3 点 (50, 50), (600, 400), (100, 400) を頂点とする三角形を描く
+        Triangle(Vec2(50, 50), Vec2(600, 400), Vec2(100, 400)).draw();
+    }
 }
 ```
 
@@ -305,11 +305,11 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 3 点 (50, 50), (600, 400), (100, 400) を頂点とする三角形を描く
-		Triangle({ 50, 50 }, { 600, 400 }, { 100, 400 }).draw();
-	}
+    while (System::Update())
+    {
+        // 3 点 (50, 50), (600, 400), (100, 400) を頂点とする三角形を描く
+        Triangle({ 50, 50 }, { 600, 400 }, { 100, 400 }).draw();
+    }
 }
 ```
 
@@ -325,11 +325,11 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 4 点 (200, 50), (400, 50), (600, 400), (0, 400) を頂点とする四角形を描く
-		Quad({ 200, 50 }, { 400, 50 }, { 600, 400 }, { 0, 400 }).draw();
-	}
+    while (System::Update())
+    {
+        // 4 点 (200, 50), (400, 50), (600, 400), (0, 400) を頂点とする四角形を描く
+        Quad({ 200, 50 }, { 400, 50 }, { 600, 400 }, { 0, 400 }).draw();
+    }
 }
 ```
 
@@ -342,11 +342,11 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 座標 (50, 100) から 幅 400, 高さ 200, 角の半径 40 の角丸長方形を描く
-		RoundRect(50, 100, 400, 200, 40).draw();
-	}
+    while (System::Update())
+    {
+        // 座標 (50, 100) から 幅 400, 高さ 200, 角の半径 40 の角丸長方形を描く
+        RoundRect(50, 100, 400, 200, 40).draw();
+    }
 }
 ```
 
@@ -361,21 +361,21 @@ void Main()
 
 void Main()
 {
-	// 多角形を作成
-	const Polygon star
-	{
-		{ 0, -200 },{ 40, -60 },
-		{ 180, -60 },{ 75, 25 },
-		{ 115, 160 },{ 0, 80 },
-		{ -115, 160 },{ -75, 25 },
-		{ -180, -60 },{ -40, -60 }
-	};
+    // 多角形を作成
+    const Polygon star
+    {
+        { 0, -200 },{ 40, -60 },
+        { 180, -60 },{ 75, 25 },
+        { 115, 160 },{ 0, 80 },
+        { -115, 160 },{ -75, 25 },
+        { -180, -60 },{ -40, -60 }
+    };
 
-	while (System::Update())
-	{
-		// 多角形を描く
-		star.draw();
-	}
+    while (System::Update())
+    {
+        // 多角形を描く
+        star.draw();
+    }
 }
 ```
 
@@ -390,18 +390,18 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		// 赤い円を描く
-		Circle(100, 100, 100).draw(Palette::Red);
+    while (System::Update())
+    {
+        // 赤い円を描く
+        Circle(100, 100, 100).draw(Palette::Red);
 
-		// オレンジの長方形を描く
-		Rect(150, 100, 200, 200).draw(Palette::Orange);
+        // オレンジの長方形を描く
+        Rect(150, 100, 200, 200).draw(Palette::Orange);
 
-		Line(50, 400, 600, 50).draw(3, ColorF(0.5, 1, 1));
+        Line(50, 400, 600, 50).draw(3, ColorF(0.5, 1, 1));
 
-		Circle(400, 400, 200).draw(ColorF(0, 0, 1.0, 0.5));
-	}
+        Circle(400, 400, 200).draw(ColorF(0, 0, 1.0, 0.5));
+    }
 }
 ```
 
@@ -414,16 +414,16 @@ void Main()
 
 void Main()
 {
-	const Rect rect(100, 100, 400, 300);
+    const Rect rect(100, 100, 400, 300);
 
-	while (System::Update())
-	{
-		// 長方形の内側に太さ 5 の赤い枠を描く
-		rect.drawFrame(5, 0, Palette::Red);
+    while (System::Update())
+    {
+        // 長方形の内側に太さ 5 の赤い枠を描く
+        rect.drawFrame(5, 0, Palette::Red);
 
-		// 長方形の外側に太さ 20 の緑の枠を描く
-		rect.drawFrame(0, 20, Palette::Green);
-	}
+        // 長方形の外側に太さ 20 の緑の枠を描く
+        rect.drawFrame(0, 20, Palette::Green);
+    }
 }
 ```
 
@@ -436,16 +436,16 @@ void Main()
 
 void Main()
 {
-	const Circle circle(350, 250, 200);
+    const Circle circle(350, 250, 200);
 
-	while (System::Update())
-	{
-		// 円の内側に太さ 5 の白い枠を描く
-		circle.drawFrame(5, 0);
+    while (System::Update())
+    {
+        // 円の内側に太さ 5 の白い枠を描く
+        circle.drawFrame(5, 0);
 
-		// 円の外側に太さ 20 の茶色い枠を描く
-		circle.drawFrame(0, 20, Palette::Brown);
-	}
+        // 円の外側に太さ 20 の茶色い枠を描く
+        circle.drawFrame(0, 20, Palette::Brown);
+    }
 }
 ```
 
@@ -458,16 +458,16 @@ void Main()
 
 void Main()
 {
-	// 長方形
-	const Rect rect(150, 200, 400, 100);
+    // 長方形
+    const Rect rect(150, 200, 400, 100);
 
-	while (System::Update())
-	{
-		rect.draw();
+    while (System::Update())
+    {
+        rect.draw();
 
-		// 45° 回転した長方形をオレンジ色で描く
-		rect.rotated(45_deg).draw(Palette::Orange);
-	}
+        // 45° 回転した長方形をオレンジ色で描く
+        rect.rotated(45_deg).draw(Palette::Orange);
+    }
 }
 ```
 
@@ -480,20 +480,20 @@ void Main()
 
 void Main()
 {
-	// 線を作成
-	const LineString line
-	{
-		{ 50, 100 },{ 600, 100 },
-		{ 50, 200 },{ 600, 200 },
-		{ 50, 300 },{ 600, 300 },
-		{ 50, 400 }
-	};
+    // 線を作成
+    const LineString line
+    {
+        { 50, 100 },{ 600, 100 },
+        { 50, 200 },{ 600, 200 },
+        { 50, 300 },{ 600, 300 },
+        { 50, 400 }
+    };
 
-	while (System::Update())
-	{
-		// 黄色い線を太さ 3 で描く
-		line.draw(3, Palette::Yellow);
-	}
+    while (System::Update())
+    {
+        // 黄色い線を太さ 3 で描く
+        line.draw(3, Palette::Yellow);
+    }
 }
 ```
 
@@ -507,18 +507,18 @@ void Main()
 
 void Main()
 {
-	const LineString line
-	{
-		{ 50, 50 },{ 200, 200 },
-		{ 400, 200 },{ 100, 400 },
-		{ 500, 400 }
-	};
+    const LineString line
+    {
+        { 50, 50 },{ 200, 200 },
+        { 400, 200 },{ 100, 400 },
+        { 500, 400 }
+    };
 
-	while (System::Update())
-	{
-		// 線の幅 8 のスプライン曲線を描く
-		line.drawCatmullRomSpline(8.0);
-	}
+    while (System::Update())
+    {
+        // 線の幅 8 のスプライン曲線を描く
+        line.drawCatmullRomSpline(8.0);
+    }
 }
 ```
 
@@ -531,19 +531,19 @@ void Main()
 
 void Main()
 {
-	Bezier2 bezier2({ 100, 400 }, { 100, 250 }, { 300, 100 });
+    Bezier2 bezier2({ 100, 400 }, { 100, 250 }, { 300, 100 });
 
-	Bezier3 bezier3({ 300, 400 }, { 400, 400 },
-		{ 400, 100 }, { 500, 100 });
+    Bezier3 bezier3({ 300, 400 }, { 400, 400 },
+        { 400, 100 }, { 500, 100 });
 
-	while (System::Update())
-	{
-		// 線の幅 4 の 2 次ベジェ曲線を描く
-		bezier2.draw(4);
+    while (System::Update())
+    {
+        // 線の幅 4 の 2 次ベジェ曲線を描く
+        bezier2.draw(4);
 
-		// 線の幅 2 の 3 次ベジェ曲線をオレンジ色で描く
-		bezier3.draw(2, Palette::Orange);
-	}
+        // 線の幅 2 の 3 次ベジェ曲線をオレンジ色で描く
+        bezier3.draw(2, Palette::Orange);
+    }
 }
 ```
 
@@ -560,14 +560,14 @@ void Main()
 
 void Main()
 {
-	// テクスチャを画像ファイルからロード
-	const Texture texture(L"Example/Windmill.png");
+    // テクスチャを画像ファイルからロード
+    const Texture texture(L"Example/Windmill.png");
 
-	while (System::Update())
-	{
-		// テクスチャを描く
-		texture.draw();
-	}
+    while (System::Update())
+    {
+        // テクスチャを描く
+        texture.draw();
+    }
 }
 ```
 
@@ -580,13 +580,13 @@ void Main()
 
 void Main()
 {
-	const Texture texture(L"Example/Windmill.png");
+    const Texture texture(L"Example/Windmill.png");
 
-	while (System::Update())
-	{
-		// 位置 (100, 50) にテクスチャを描く
-		texture.draw(100, 50);
-	}
+    while (System::Update())
+    {
+        // 位置 (100, 50) にテクスチャを描く
+        texture.draw(100, 50);
+    }
 }
 ```
 
@@ -599,14 +599,14 @@ void Main()
 
 void Main()
 {
-	const Texture texture(L"Example/Windmill.png");
+    const Texture texture(L"Example/Windmill.png");
 
-	while (System::Update())
-	{
-		// テクスチャ内のピクセル (260, 100) から 幅 200, 高さ 220 の範囲を
-		// 位置 (20, 20) に描く
-		texture(260, 100, 200, 220).draw(20, 20);
-	}
+    while (System::Update())
+    {
+        // テクスチャ内のピクセル (260, 100) から 幅 200, 高さ 220 の範囲を
+        // 位置 (20, 20) に描く
+        texture(260, 100, 200, 220).draw(20, 20);
+    }
 }
 ```
 
@@ -647,15 +647,15 @@ HSV は、**色相（Hue）**, **彩度（Saturation）**, **明度（Value）**
 
 void Main()
 {
-	for (int i = 0; i < 5; ++i)
-	{
-		Print << i;
-	}
-	
-	while (System::Update())
-	{
+    for (int i = 0; i < 5; ++i)
+    {
+        Print << i;
+    }
+    
+    while (System::Update())
+    {
 
-	}
+    }
 }
 ```
 
@@ -665,13 +665,13 @@ void Main()
 
 void Main()
 {
-	while (System::Update())
-	{
-		for (int x = 0; x < 5; ++x)
-		{
-			Rect(30 + x * 50, 100, 40, 300).draw(HSV(x * 40, 1.0, 1.0));
-		}
-	}
+    while (System::Update())
+    {
+        for (int x = 0; x < 5; ++x)
+        {
+            Rect(30 + x * 50, 100, 40, 300).draw(HSV(x * 40, 1.0, 1.0));
+        }
+    }
 }
 ```
 
@@ -681,18 +681,18 @@ void Main()
 
 void Main()
 {
-	for (int y = 0; y < 3; ++y)
-	{
-		for (int x = 0; x < 5; ++x)
-		{
-			Print << Point(x, y);
-		}
-	}
-	
-	while (System::Update())
-	{
+    for (int y = 0; y < 3; ++y)
+    {
+        for (int x = 0; x < 5; ++x)
+        {
+            Print << Point(x, y);
+        }
+    }
+    
+    while (System::Update())
+    {
 
-	}
+    }
 }
 
 ```
@@ -706,23 +706,23 @@ for と図形の描画を組み合わせて、パターン模様を作ってみ�
 
 void Main()
 {
-	while (System::Update())
-	{
-		for (int y = 0; y < 10; ++y)
-		{
-			for (int x = 0; x < 10; ++x)
-			{
-				if ((x + y) % 2 == 0)
-				{
-					Circle(x * 80, y * 80, 30).draw();
-				}
-				else
-				{
-					Circle(x * 80, y * 80, 10).draw();
-				}
-			}
-		}
-	}
+    while (System::Update())
+    {
+        for (int y = 0; y < 10; ++y)
+        {
+            for (int x = 0; x < 10; ++x)
+            {
+                if ((x + y) % 2 == 0)
+                {
+                    Circle(x * 80, y * 80, 30).draw();
+                }
+                else
+                {
+                    Circle(x * 80, y * 80, 10).draw();
+                }
+            }
+        }
+    }
 }
 ```
 
