@@ -89,7 +89,31 @@ void Main()
 `+=` や `-=` を使うと、変数の値を増減できる。
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	int price = 300;
+	
+	Print << price;
+	
+	price = 500;
+	
+	Print << price;
+	
+	price += 50;
+	
+	Print << price;
+	
+	price -= 450;
+	
+	Print << price;
+	
+	while (System::Update())
+	{
+
+	}
+}
 ```
 
 ### 1 だけ足す、1 だけ引く
@@ -103,7 +127,26 @@ void Main()
 `<`, `<=`, `>`, `>=`, `==`, `!=` で値の大小や、値が同じかどうかを調べられる。
 
 ```cpp
+# include <Siv3D.hpp>
 
+void Main()
+{
+	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+	int count = 0;
+	
+	while (System::Update())
+	{
+		++count;
+		
+		Print << count;
+		
+		if (count % 100 < 50)
+		{
+			emojiCat.drawAt(320, 240);
+		}
+	}
+}
 ```
 
 # 2.2 キーボード入力
@@ -128,6 +171,42 @@ void Main()
 		{
 			emojiDog.drawAt(400, 240);
 		}
+	}
+}
+```
+
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+	const Texture emojiCat(Emoji(L"🐈"), TextureDesc::Mipped);
+
+	Point pos = Point(320, 240);
+	
+	while (System::Update())
+	{
+		if (KeyUp.pressed())
+		{
+			pos.y -= 4;
+		}
+		
+		if (KeyDown.pressed())
+		{
+			pos.y += 4;
+		}
+		
+		if (KeyLeft.pressed())
+		{
+			pos.x -= 4;
+		}
+		
+		if (KeyRight.pressed())
+		{
+			pos.x += 4;
+		}
+		
+		emojiCat.drawAt(pos);
 	}
 }
 ```
