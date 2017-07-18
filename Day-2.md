@@ -19,6 +19,26 @@ void Main()
 }
 ```
 
+```cpp
+# include <Siv3D.hpp>
+
+void Main()
+{
+    Point pos = Point(320, 240);
+    
+    Print << pos;
+    
+    Print << pos.x;
+    
+    Print << pos.y;
+    
+    while (System::Update())
+    {
+        
+    }
+}
+```
+
 ### 四則演算
 `+` は足し算、`-` は引き算、`*` はかけ算、`/` は割り算の記号
 
