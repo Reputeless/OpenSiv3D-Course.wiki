@@ -517,7 +517,7 @@ void Main()
     while (System::Update())
     {
         // 線の幅 8 のスプライン曲線を描く
-        line.drawCatmullRomSpline(8.0);
+        line.drawCatmullRom(8);
     }
 }
 ```
@@ -574,6 +574,7 @@ void Main()
 ### 位置を変える
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-texture/pos.png?raw=true" width="640" height="480">  
+`draw(x, y)` で左上の位置を指定する。`drawAt(x, y)` は中心の位置。
 
 ```cpp
 # include <Siv3D.hpp>
