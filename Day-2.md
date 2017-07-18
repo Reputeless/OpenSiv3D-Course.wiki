@@ -55,7 +55,7 @@
 
 # 2.3 図形を描く
 
-## 円を描く
+### 円を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/circle.png?raw=true" width="640" height="480">  
 
@@ -72,7 +72,7 @@ void Main()
 }
 ```
 
-## 長方形を描く
+### 長方形を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/rect.png?raw=true" width="640" height="480">  
 
@@ -89,7 +89,7 @@ void Main()
 }
 ```
 
-## 線を描く
+### 線を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/line.png?raw=true" width="640" height="480">  
 
@@ -109,7 +109,7 @@ void Main()
 }
 ```
 
-## 三角形を描く
+### 三角形を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/triangle.png?raw=true" width="640" height="480">  
 
@@ -143,7 +143,7 @@ void Main()
 }
 ```
 
-## 四角形を描く
+### 四角形を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/quad.png?raw=true" width="640" height="480">  
 
@@ -163,7 +163,7 @@ void Main()
 }
 ```
 
-## 角丸長方形を描く
+### 角丸長方形を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/roundrect.png?raw=true" width="640" height="480">  
 
@@ -180,7 +180,7 @@ void Main()
 }
 ```
 
-## 多角形を描く
+### 多角形を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/polygon.png?raw=true" width="640" height="480">  
 
@@ -209,7 +209,7 @@ void Main()
 }
 ```
 
-## 色のついた図形を描く
+### 色のついた図形を描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-shape/color.png?raw=true" width="640" height="480">  
 
@@ -377,14 +377,13 @@ void Main()
 }
 ```
 
-
 # 2.4 画像を読み込んで描く
 
 ### テクスチャを描く
 
 <img src="https://github.com/Siv3D/Reference-JP/blob/master/resource/tutorial/Draw-texture/draw.png?raw=true" width="640" height="480">  
 
-画像ファイルを読み込み、描画可能な `Texture` を作成します。
+画像ファイルを読み込み、描画可能な `Texture` を作成する。
 
 ```cpp
 # include <Siv3D.hpp>
