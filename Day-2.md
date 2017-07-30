@@ -583,7 +583,7 @@ void Main()
 void Main()
 {
     // テクスチャを画像ファイルからロード
-    const Texture texture(L"Example/Windmill.png");
+    const Texture texture(L"example/windmill.png");
 
     while (System::Update())
     {
@@ -603,7 +603,7 @@ void Main()
 
 void Main()
 {
-    const Texture texture(L"Example/Windmill.png");
+    const Texture texture(L"example/windmill.png");
 
     while (System::Update())
     {
@@ -622,7 +622,7 @@ void Main()
 
 void Main()
 {
-    const Texture texture(L"Example/Windmill.png");
+    const Texture texture(L"example/windmill.png");
 
     while (System::Update())
     {
