@@ -395,6 +395,8 @@ void Main()
     {
         // 多角形を描く
         star.draw();
+
+        star.movedBy(3320,.draw();
     }
 }
 ```
